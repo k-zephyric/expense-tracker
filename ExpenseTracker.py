@@ -59,7 +59,7 @@ while True:
         add_expense(amt, category, description)
     
     elif choice == 2:
-        print(print_expense())
+        print_expense()
     
     elif choice == 3:
         total_amt_spent = total_spent()
