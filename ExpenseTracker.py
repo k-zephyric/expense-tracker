@@ -39,7 +39,10 @@ while True:
     try:
         choice = int(input("\nEnter your choice: "))
     except ValueError:
-        print("\nInvalid Choice! Try Again.")
+        print("\nInvalid Choice! Please enter a valid choice.")
+        continue
+    if choice not in [1,2,3,4]:
+        print("\nInvalid Choice! Please enter a valid choice.")
         continue
         
     if choice == 1:
