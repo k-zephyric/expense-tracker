@@ -5,8 +5,9 @@ def add_expense(amount, category_exp, description_exp):
     data.append({"Amount" : amount, "Category" : category_exp, "Description" : description_exp})
 
 def print_expense():
-    if len(data) == 0:
+    if not data:
         print("No Expenses Available. Please add & then try again.")
+        return
     print("\n")
     for items in data:
         print("Amount spent: ",items["Amount"])
@@ -58,7 +59,7 @@ while True:
         add_expense(amt, category, description)
     
     elif choice == 2:
-        print_expense()
+        print(print_expense())
     
     elif choice == 3:
         total_amt_spent = total_spent()
@@ -70,8 +71,7 @@ while True:
             json.dump(data, f)
         break
     
-print("\n")    
+print("\n")
 print("Thank You for using the Expense Tracker. See you again <3")
-        
-        
+
 
