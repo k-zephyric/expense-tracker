@@ -1,5 +1,6 @@
 #Version 1+2
 import json
+import math
 
 def add_expense(amount, category_exp, description_exp):
     data.append({"Amount" : amount, "Category" : category_exp, "Description" : description_exp})
@@ -52,6 +53,10 @@ while True:
         except ValueError:
             print("Invalid Amount Entered. Try Again.")
             continue
+        if not math.isfinite(amt) or amt <= 0:
+            print("Invalid Amount Entered. Try Again.")
+            continue
+        amt = round(amt, 2)
         
         category = input("Enter the Category: ")
         description = input("Enter the Description: ")
