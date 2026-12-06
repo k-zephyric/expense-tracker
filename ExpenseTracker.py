@@ -15,7 +15,6 @@ def print_expense():
         print("Expenditure Category: ",items["Category"])
         print("Expenditure Description: ",items["Description"])
         print("\n")
-        
 
 def total_spent():
     total = 0
@@ -27,7 +26,7 @@ try:
     with open("newfile.json", "r") as f:
         data = json.load(f)
 except FileNotFoundError:
-    data = []  
+    data = []
 
 while True:
     print("\n")
@@ -37,7 +36,7 @@ while True:
     print("2. View all expenses")
     print("3. View total spent")
     print("4. Exit")
-    
+
     try:
         choice = int(input("\nEnter your choice: "))
     except ValueError:
@@ -46,36 +45,46 @@ while True:
     if choice not in [1,2,3,4]:
         print("\nInvalid Choice! Please enter a valid choice.")
         continue
-        
+
     if choice == 1:
         try:
             amt = float(input("\nEnter the amount: "))
         except ValueError:
             print("Invalid Amount Entered. Try Again.")
             continue
-        if not math.isfinite(amt) or amt <= 0:
+        if not math.isfinite(amt):
             print("Invalid Amount Entered. Try Again.")
             continue
         amt = round(amt, 2)
-        
-        category = input("Enter the Category: ")
-        description = input("Enter the Description: ")
+        if amt <= 0:
+            print("Invalid Amount Entered. Try Again.")
+            continue
+
+        category = input("\nEnter the Category(for e.g. food, travel, bill, etc.): ").strip().lower()
+        if not category:
+            print("\nEmpty category is not accepted. Please add a category.")
+            continue
+        category = " ".join(category.split())
+
+        description = input("\nEnter the appropriate description for your expense: ").strip()
+        if not description:
+            description = "No Description Entered"
         print("\n")
         add_expense(amt, category, description)
-    
+
     elif choice == 2:
         print_expense()
-    
+
     elif choice == 3:
         total_amt_spent = total_spent()
         print("\nTotal Expenditure:%.2f" % total_amt_spent)
         print("\n")
-        
+
     elif choice == 4:
         with open("newfile.json", "w") as f:
             json.dump(data, f)
         break
-    
+
 print("\n")
 print("Thank You for using the Expense Tracker. See you again <3")
 
