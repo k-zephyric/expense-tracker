@@ -4,6 +4,17 @@ import math
 
 def add_expense(amount, category_exp, description_exp):
     data.append({"Amount" : amount, "Category" : category_exp, "Description" : description_exp})
+    try:
+        with open("newfile.json", "w") as f:
+            f.write("[\n")
+            f.write(",\n".join(json.dumps(item) for item in data))
+            f.write("\n]")
+    except OSError as e:
+        data.pop()
+        print(e)
+        print("The data could not be saved due to an error.")
+    else:
+        print("\nData recorded successfully!")
 
 def print_expense():
     if not data:
@@ -82,7 +93,9 @@ while True:
 
     elif choice == 4:
         with open("newfile.json", "w") as f:
-            json.dump(data, f)
+            f.write("[\n")
+            f.write(",\n".join(json.dumps(item) for item in data))
+            f.write("\n]")
         break
 
 print("\n")
