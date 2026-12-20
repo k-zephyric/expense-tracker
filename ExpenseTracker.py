@@ -1,6 +1,32 @@
 #Version 1+2
 import json
 import math
+import os
+from datetime import datetime
+
+def is_valid_data(data):
+    if not isinstance(data, list):
+        return False
+    for item in data:
+        if not isinstance(item, dict):
+            return False
+        for key in ["Amount","Category","Description"]:
+            if key not in item.keys():
+                return False
+    return True
+
+def backup_bad_file(filename="newfile.json"):
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    newfile_backup = f"{filename}.bak-{stamp}"
+    try:
+        os.replace(filename, newfile_backup)
+        print(f"A file backup has been created by the name: {newfile_backup}")
+    except OSError as err:
+        print(f"Backup failed: {err}")
+        print("Damaged file still in-place. Next save will overwrite it.")
+
+
+
 
 def add_expense(amount, category_exp, description_exp):
     data.append({"Amount" : amount, "Category" : category_exp, "Description" : description_exp})
@@ -37,6 +63,17 @@ try:
     with open("newfile.json", "r") as f:
         data = json.load(f)
 except FileNotFoundError:
+    data = []
+except json.JSONDecodeError as e:
+    print(f"Invalid json format: {e}")
+    backup_bad_file()
+    print("Starting with an empty list...")
+    data = []
+
+if not is_valid_data(data):
+    print("The file doesn't contain valid expense data.")
+    backup_bad_file()
+    print("Starting with an empty list...")
     data = []
 
 while True:
