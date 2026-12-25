@@ -8,6 +8,21 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 DATA_FILE = BASE_DIR / "newfile.json"
 
+def save_data():
+    temp_file = DATA_FILE.with_name(DATA_FILE.name + ".tmp")
+    try:
+        with open(temp_file, "w", encoding="utf-8") as f:
+            f.write("[\n")
+            f.write(",\n".join(json.dumps(item) for item in data))
+            f.write("\n]")
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(temp_file, DATA_FILE)
+    except OSError:
+        temp_file.unlink(missing_ok=True)
+        raise
+
+
 def is_valid_data(data):
     if not isinstance(data, list):
         return False
@@ -35,10 +50,7 @@ def backup_bad_file(filename=DATA_FILE):
 def add_expense(amount, category_exp, description_exp):
     data.append({"Amount" : amount, "Category" : category_exp, "Description" : description_exp})
     try:
-        with open(DATA_FILE, "w",encoding="utf-8") as f:
-            f.write("[\n")
-            f.write(",\n".join(json.dumps(item) for item in data))
-            f.write("\n]")
+        save_data()
     except OSError as e:
         data.pop()
         print(e)
@@ -133,10 +145,6 @@ while True:
         print("\n")
 
     elif choice == 4:
-        with open(DATA_FILE, "w",encoding="utf-8") as f:
-            f.write("[\n")
-            f.write(",\n".join(json.dumps(item) for item in data))
-            f.write("\n]")
         break
 
 print("\n")
