@@ -3,3 +3,4 @@ __pycache__/
 venv/
 newfile.json
 *.bak-*
+*.tmp
