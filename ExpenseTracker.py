@@ -3,6 +3,10 @@ import json
 import math
 import os
 from datetime import datetime
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+DATA_FILE = BASE_DIR / "newfile.json"
 
 def is_valid_data(data):
     if not isinstance(data, list):
@@ -15,12 +19,12 @@ def is_valid_data(data):
                 return False
     return True
 
-def backup_bad_file(filename="newfile.json"):
+def backup_bad_file(filename=DATA_FILE):
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     newfile_backup = f"{filename}.bak-{stamp}"
     try:
         os.replace(filename, newfile_backup)
-        print(f"A file backup has been created by the name: {newfile_backup}")
+        print(f"A file backup has been created by the name: {Path(newfile_backup).name}")
     except OSError as err:
         print(f"Backup failed: {err}")
         print("Damaged file still in-place. Next save will overwrite it.")
@@ -31,7 +35,7 @@ def backup_bad_file(filename="newfile.json"):
 def add_expense(amount, category_exp, description_exp):
     data.append({"Amount" : amount, "Category" : category_exp, "Description" : description_exp})
     try:
-        with open("newfile.json", "w") as f:
+        with open(DATA_FILE, "w",encoding="utf-8") as f:
             f.write("[\n")
             f.write(",\n".join(json.dumps(item) for item in data))
             f.write("\n]")
@@ -60,7 +64,7 @@ def total_spent():
     return total
 
 try:
-    with open("newfile.json", "r") as f:
+    with open(DATA_FILE, "r",encoding="utf-8") as f:
         data = json.load(f)
 except FileNotFoundError:
     data = []
@@ -129,7 +133,7 @@ while True:
         print("\n")
 
     elif choice == 4:
-        with open("newfile.json", "w") as f:
+        with open(DATA_FILE, "w",encoding="utf-8") as f:
             f.write("[\n")
             f.write(",\n".join(json.dumps(item) for item in data))
             f.write("\n]")
