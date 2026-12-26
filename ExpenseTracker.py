@@ -32,6 +32,14 @@ def is_valid_data(data):
         for key in ["Amount","Category","Description"]:
             if key not in item.keys():
                 return False
+        if not isinstance(item["Amount"],(int,float)) or isinstance(item["Amount"], bool):
+            return False
+        if not (math.isfinite(item["Amount"]) and item["Amount"] > 0):
+            return False
+        if not isinstance(item["Category"],str):
+            return False
+        if not isinstance(item["Description"], str):
+            return False
     return True
 
 def backup_bad_file(filename=DATA_FILE):
